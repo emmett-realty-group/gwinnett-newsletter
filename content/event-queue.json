@@ -120,6 +120,28 @@
       ],
       "verifiedAt": "2026-09-28",
       "verifiedBy": "OpenAI Codex research; official Experience Snellville event page"
+    },
+    {
+      "eventId": "2026-lawrenceville-lights",
+      "title": "Lawrenceville Lights",
+      "shortName": "Lawrenceville Lights",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-19",
+      "availability": "Thursday, Friday, and Saturday evenings, December 10-12 and December 17-19, 2026, gates open 6:00-8:30 PM; free",
+      "cityState": "Lawrenceville, Georgia",
+      "paragraphs": [
+        "Lawrenceville Lights is a free drive-thru holiday light show hosted by First United Methodist Church of Lawrenceville at its campground on Braselton Highway.",
+        "It is billed as the largest free Christmas light display in Gwinnett County, and you take it in from your own car — an easy outing with kids or grandkids."
+      ],
+      "closing": "First United Methodist Church of Lawrenceville campground, 700 Braselton Highway, Lawrenceville. Admission is free.",
+      "link": "https://www.atlantaonthecheap.com/lawrenceville-lights/",
+      "source": "Source: Atlanta On The Cheap, Lawrenceville Lights page; organizer is First United Methodist Church of Lawrenceville (lvfirst.org).",
+      "verifyTerms": [
+        "Lawrenceville Lights",
+        "December 10"
+      ],
+      "verifiedAt": "2026-12-07",
+      "verifiedBy": "Muse research session; Atlanta On The Cheap event page (updated Dec 6, 2026), linking to the organizer"
     }
   ]
 }
