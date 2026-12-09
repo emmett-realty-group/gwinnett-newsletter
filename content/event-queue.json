@@ -16,7 +16,10 @@
       "closing": "Thrasher Park, 93 Park Drive, Norcross. Several downtown lots offer parking, with accessible parking on Wingo Street.",
       "link": "https://www.splashfestivals.com/events-festivals/norcross-art-splash/visitor-information/",
       "source": "Source: Splash Festivals, Norcross Art Splash visitor information.",
-      "verifyTerms": ["Norcross Art Splash", "October 3"],
+      "verifyTerms": [
+        "Norcross Art Splash",
+        "October 3"
+      ],
       "verifiedAt": "2026-09-28",
       "verifiedBy": "Claude (Cowork) research session; organizer visitor-information page"
     },
@@ -35,7 +38,10 @@
       "closing": "Main Street, downtown Loganville. Check the city's events page for parking and any schedule changes.",
       "link": "https://www.loganville-ga.gov/community/events.php",
       "source": "Source: City of Loganville community events page.",
-      "verifyTerms": ["Autumnfest", "October 17"],
+      "verifyTerms": [
+        "Autumnfest",
+        "October 17"
+      ],
       "verifiedAt": "2026-09-28",
       "verifiedBy": "Claude (Cowork) research session; City of Loganville events page"
     },
@@ -54,7 +60,10 @@
       "closing": "The event page lists a 6 PM start; check it before heading out for the final end time.",
       "link": "https://www.downtownlawrencevillega.com/193/BOO-Fest",
       "source": "Source: Downtown Lawrenceville, BOO Fest event page.",
-      "verifyTerms": ["BOO Fest", "October 23"],
+      "verifyTerms": [
+        "BOO Fest",
+        "October 23"
+      ],
       "verifiedAt": "2026-09-28",
       "verifiedBy": "Claude (Cowork) research session; Downtown Lawrenceville event page"
     },
@@ -73,7 +82,10 @@
       "closing": "2342 Oak Road, Snellville. The city lists the Kids Zone armband at $15 and pumpkin decorating at $2.",
       "link": "https://experiencesnellville.com/otherevents/fall-festival/",
       "source": "Source: Experience Snellville, Fall Festival event page.",
-      "verifyTerms": ["Fall Festival", "October 24"],
+      "verifyTerms": [
+        "Fall Festival",
+        "October 24"
+      ],
       "verifiedAt": "2026-09-28",
       "verifiedBy": "Claude (Cowork) research session; City of Snellville event page"
     },
@@ -142,6 +154,28 @@
       ],
       "verifiedAt": "2026-12-07",
       "verifiedBy": "Muse research session; Atlanta On The Cheap event page (updated Dec 6, 2026), linking to the organizer"
+    },
+    {
+      "eventId": "2026-atlanta-christkindl-market-lawrenceville",
+      "title": "Atlanta Christkindl Market",
+      "shortName": "the Atlanta Christkindl Market",
+      "startDate": "2026-11-20",
+      "endDate": "2026-12-24",
+      "availability": "November 20 through December 24, 2026; Wednesdays and Thursdays 3-9 PM, Fridays through Sundays 11 AM-9 PM; Christmas week (December 21-23) 11 AM-9 PM and Christmas Eve 11 AM-4 PM; free admission",
+      "cityState": "Lawrenceville, Georgia",
+      "paragraphs": [
+        "The Atlanta Christkindl Market brings a German Christmas market to the Lawrenceville Lawn, with about 100 booths of gifts, ornaments, and German food — schnitzel, brats, pretzels, and raclette.",
+        "A 112-foot Ferris wheel anchors the market, and Santa is on hand for photos. Admission is free; food, rides, and shopping are pay as you go."
+      ],
+      "closing": "Lawrenceville Lawn, 210 Luckie Street, Lawrenceville. The market runs through Christmas Eve.",
+      "link": "https://www.downtownlawrencevillega.com/217/2026-Atlanta-Christkindl-Market",
+      "source": "Source: Downtown Lawrenceville, 2026 Atlanta Christkindl Market page; organizer christkindlmarket.org.",
+      "verifyTerms": [
+        "Christkindl Market",
+        "November 20"
+      ],
+      "verifiedAt": "2026-12-08",
+      "verifiedBy": "Muse research session; Downtown Lawrenceville official event page"
     }
   ]
 }
