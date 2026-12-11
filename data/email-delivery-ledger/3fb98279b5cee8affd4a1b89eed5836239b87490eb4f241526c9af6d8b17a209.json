@@ -1,0 +1,8 @@
+{
+  "issueDate": "2026-12-09",
+  "mode": "failure",
+  "revision": "",
+  "status": "SMTP_ACCEPTED",
+  "acceptedAt": "2026-12-08T02:53:57.973Z",
+  "evidence": "GitHub Actions run 47974480665 job 147168383062 logged SENT Needs Attention; no newsletter attachment was sent."
+}

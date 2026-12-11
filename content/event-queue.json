@@ -176,6 +176,26 @@
       ],
       "verifiedAt": "2026-12-08",
       "verifiedBy": "Muse research session; Downtown Lawrenceville official event page"
+    },
+    {
+      "eventId": "2026-light-park-lawrenceville",
+      "title": "The Light Park in Lawrenceville",
+      "shortName": "The Light Park",
+      "startDate": "2026-11-13",
+      "endDate": "2027-01-03",
+      "availability": "November 13, 2026 through January 3, 2027; most nights from 6 PM. Extended hours December 18–27 and New Year’s Eve until 11 PM. Paid tickets; check organizer for prices and weather updates.",
+      "cityState": "Lawrenceville, Georgia",
+      "paragraphs": [
+        "Explore a walk-through holiday light display at Gwinnett Field, with themed light areas and seasonal entertainment.",
+        "The organizer lists food, games, rides and a holiday market. Check ticket options and nightly hours before visiting."
+      ],
+      "closing": "Gwinnett Field, 2500 Buford Drive, Lawrenceville, GA 30043. This is a walk-through experience.",
+      "link": "https://www.thelightpark.com/location/walk-thru/lawrenceville",
+      "source": "Source: The Light Park official Lawrenceville event page, checked December 11, 2026.",
+      "verifyTerms": [
+        "The Light Park",
+        "November 13"
+      ]
     }
   ]
 }

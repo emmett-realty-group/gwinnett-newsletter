@@ -21,7 +21,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: newsletter-monday
+  group: newsletter-pipeline
   cancel-in-progress: false
 
 jobs:
@@ -41,17 +41,21 @@ jobs:
       - name: Generate, verify, and email Danny only
         if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.run == 'true'
         env:
+          ISSUE_DATE: ${{ inputs.issue_date }}
+          FORCE_RESEND: ${{ inputs.force_resend }}
+          GITHUB_TOKEN: ${{ github.token }}
           GWINNETT_SMTP_PASSWORD: ${{ secrets.GWINNETT_SMTP_PASSWORD }}
         run: |
-          ARGS=("${{ inputs.issue_date }}")
-          if [ "${{ inputs.force_resend }}" = "true" ]; then ARGS+=("--force-resend"); fi
+          ARGS=("$ISSUE_DATE")
+          if [ "$FORCE_RESEND" = "true" ]; then ARGS+=("--force-resend"); fi
           node scripts/cloud-monday-newsletter.js "${ARGS[@]}"
       - name: Persist archive and duplicate-send state
-        if: success() && (github.event_name == 'workflow_dispatch' || steps.gate.outputs.run == 'true')
+        if: always() && !cancelled() && (github.event_name == 'workflow_dispatch' || steps.gate.outputs.run == 'true')
         run: |
           git config user.name "Gwinnett Newsletter Automation"
           git config user.email "actions@users.noreply.github.com"
           git add newsletter-data.json issues/*.json data/newsletter-state.json
+          git add -f data/newsletter-reports/*.json 2>/dev/null || true
           git add drafts/*.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Archive weekly newsletter delivery"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"

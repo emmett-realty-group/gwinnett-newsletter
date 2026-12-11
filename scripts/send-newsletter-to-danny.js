@@ -14,6 +14,7 @@ const net = require("net");
 const tls = require("tls");
 const path = require("path");
 const C = require("./lib/common");
+const { claimDelivery } = require("./lib/email-ledger");
 
 const RECIPIENT = C.APPROVED_RECIPIENT;
 Object.freeze(RECIPIENT);
@@ -299,7 +300,18 @@ async function main() {
   }
   const password = String(process.env[smtp.passwordEnv] || "").replace(/\s/g, "");
   if (!password) throw new Error(`Environment variable ${smtp.passwordEnv} is not set for this process.`);
+  const revision = args.mode === "newsletter"
+    ? crypto.createHash("sha256").update(message.text).update(fs.readFileSync(message.attachmentPath)).digest("hex") : "";
+  const claim = await claimDelivery({ root, issueDate: args.issueDate, mode: args.mode, revision });
+  if (!claim) { console.log("NOT SENT: delivery already claimed or accepted; reconcile the ledger before retrying."); return; }
+  const issueClaim = args.mode === "newsletter" && !args.forceResend
+    ? await claimDelivery({ root, issueDate: args.issueDate, mode: args.mode }) : null;
+  if (args.mode === "newsletter" && !args.forceResend && !issueClaim) {
+    console.log("NOT SENT: an earlier issue delivery needs reconciliation before a revised copy."); return;
+  }
   await sendSmtp(smtp, password, mime);
+  await claim.accepted();
+  if (issueClaim) await issueClaim.accepted();
   if (message.onSent) message.onSent();
   console.log(`SENT "${message.subject}" to ${RECIPIENT}.`);
 }
