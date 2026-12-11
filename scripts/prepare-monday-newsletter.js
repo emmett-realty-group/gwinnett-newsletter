@@ -45,7 +45,7 @@ function newReport(issueIso, args) {
     issueIsoDate: issueIso,
     pipeline: "Generate -> Verify -> Email Danny only",
     scheduledRunTime: "Monday 8:00 AM America/New_York",
-    intendedPublishTarget: "Wednesday 12:00 PM America/New_York via Keller Williams Command (scheduled by Danny)",
+    intendedPublishTarget: "ERG CRM automatic delivery after Danny approves the exact issue",
     startTime: new Date().toISOString(),
     finishTime: null,
     dryRun: args.dryRun,

@@ -43,6 +43,8 @@ jobs:
         env:
           ISSUE_DATE: ${{ inputs.issue_date }}
           FORCE_RESEND: ${{ inputs.force_resend }}
+          NEWSLETTER_BRIDGE_SECRET: ${{ secrets.NEWSLETTER_BRIDGE_SECRET }}
+          NEWSLETTER_PREPARE_URL: ${{ vars.NEWSLETTER_PREPARE_URL }}
           GITHUB_TOKEN: ${{ github.token }}
           GWINNETT_SMTP_PASSWORD: ${{ secrets.GWINNETT_SMTP_PASSWORD }}
         run: |
