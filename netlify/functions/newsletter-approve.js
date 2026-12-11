@@ -1,3 +1,4 @@
+import {enqueueApproved} from '../lib/newsletter-bridge.mjs';
 import crypto from "node:crypto";
 import { getStore } from "@netlify/blobs";
 
@@ -40,26 +41,36 @@ export default async request => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(issue || "") || !/^[A-Za-z0-9_-]{32,256}$/.test(token || "")) return errorPage(400, "The approval link is incomplete or has an invalid issue date.");
   try {
     const store = getStore({ name: STORE, consistency: "strong" });
-    const record = await store.get(issue, { type: "json", consistency: "strong" });
+    const snapshot = await store.getWithMetadata(issue, { type: "json", consistency: "strong" });
+    const record = snapshot?.data;
     if (!record) return errorPage(404, "No approval record was found for this issue.");
     if (record.issueDate !== issue) return errorPage(400, "This approval link does not match the requested issue.");
     if (record.approvalRecipient !== process.env.APPROVAL_RECIPIENT) return errorPage(400, "This approval link does not match the configured approver.");
     if (record.status !== "SENT_FOR_APPROVAL") return errorPage(409, record.status === "APPROVED" ? "This approval token has already been used." : "This issue is not awaiting approval.");
     if (!record.expiresAt || Date.now() >= Date.parse(record.expiresAt)) return errorPage(410, "This approval token has expired. Please generate a fresh approval email.");
     if (!safeEqual(sha256(token), record.tokenHash)) return errorPage(403, "The approval token is invalid.");
-    const htmlResponse = await fetch(new URL(`/gwinnett-and-beyond-${encodeURIComponent(issue)}.html`, requestUrl.origin), { headers: { "cache-control": "no-cache" } });
+    const htmlResponse = record.htmlKey ? new Response(await store.get(record.htmlKey, {type:"text",consistency:"strong"}) || "", {status:200}) : await fetch(new URL(`/gwinnett-and-beyond-${encodeURIComponent(issue)}.html`, requestUrl.origin), { headers: { "cache-control": "no-cache" } });
     if (!htmlResponse.ok) return errorPage(404, "The newsletter HTML for this issue is missing.");
-    const deployedHash = sha256(Buffer.from(await htmlResponse.arrayBuffer()));
+    const htmlBytes = Buffer.from(await htmlResponse.arrayBuffer());
+    const deployedHash = sha256(htmlBytes);
     if (!safeEqual(deployedHash, record.htmlHash)) return errorPage(409, "The newsletter HTML changed after the approval email was generated. Please generate a fresh approval email.");
+    if (request.method === "GET" && input.get("view") === "issue") return new Response(htmlBytes, {headers:{"content-type":"text/html;charset=utf-8","cache-control":"no-store","referrer-policy":"no-referrer","content-security-policy":"default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"}});
     if (request.method === "GET") {
-      return page(200, "Review Newsletter Approval", `<p>Review the ${escapeHtml(issueLabel(issue))} issue before approving it.</p><p><a href="/gwinnett-and-beyond-${escapeHtml(issue)}.html" target="_blank" rel="noopener noreferrer">View the newsletter</a></p><form method="post" action="${escapeHtml(requestUrl.pathname)}"><input type="hidden" name="issue" value="${escapeHtml(issue)}"><input type="hidden" name="token" value="${escapeHtml(token)}"><input type="hidden" name="htmlHash" value="${escapeHtml(record.htmlHash)}"><input type="hidden" name="action" value="approve"><button type="submit">Approve newsletter</button></form><p>Opening this link does not approve or send the newsletter.</p>`);
+      return page(200, "Review Newsletter Approval", `<p>Review the ${escapeHtml(issueLabel(issue))} issue before approving it.</p><p><a href="${escapeHtml(requestUrl.pathname+'?'+new URLSearchParams({issue,token,view:'issue'}))}" target="_blank" rel="noopener noreferrer">View the newsletter</a></p><form method="post" action="${escapeHtml(requestUrl.pathname)}"><input type="hidden" name="issue" value="${escapeHtml(issue)}"><input type="hidden" name="token" value="${escapeHtml(token)}"><input type="hidden" name="htmlHash" value="${escapeHtml(record.htmlHash)}"><input type="hidden" name="action" value="approve"><button type="submit">Approve newsletter</button></form><p>Opening this link does not approve or send the newsletter. After you approve, ERG CRM automatically emails active contacts who have email permission, excluding opt-outs. Your mailing address and a personal unsubscribe link are added to each copy.</p>`);
     }
     if (!safeEqual(input.get("htmlHash"), record.htmlHash)) return errorPage(409, "The preview changed. Open your approval link again and review the current newsletter.");
     const approvedAt = new Date().toISOString();
-    await store.setJSON(issue, { ...record, status: "APPROVED", approvedAt });
+    if (!snapshot.etag) return errorPage(503, "Approval could not be locked. Please try again.");
+    const written = await store.setJSON(issue, { ...record, status: "APPROVED", approvedAt }, {onlyIfMatch:snapshot.etag});
+    if (!written.modified) return errorPage(409, "This issue changed or was approved in another window. Open the approval link again.");
     const persisted = await store.get(issue, { type: "json", consistency: "strong" });
     if (!persisted || persisted.status !== "APPROVED" || persisted.approvedAt !== approvedAt || persisted.htmlHash !== record.htmlHash || persisted.tokenHash !== record.tokenHash || persisted.issueDate !== issue) return errorPage(500, "Approval could not be persisted. Please try again or contact the newsletter administrator.");
-    return page(200, "Newsletter Approved", `<p style="font-size:18px;line-height:1.6;"><strong>Issue date:</strong> ${escapeHtml(issueLabel(issue))}<br><strong>Status:</strong> APPROVED<br><strong>Approved:</strong> ${escapeHtml(new Date(approvedAt).toLocaleString("en-US", { timeZone: "America/New_York", timeZoneName: "short" }))}</p><p style="font-size:17px;line-height:1.6;">This issue is approved and ready for handoff when you choose.</p>`);
+    let delivery = "This issue is approved and ready for handoff when you choose.";
+    if (persisted.autoDelivery === true) {
+      delivery = "Approved. Automatic CRM delivery is pending; it will retry the handoff without duplicating recipients.";
+      try {const queued=await enqueueApproved(persisted,htmlBytes.toString('utf8'));const count=queued.issues?.find(i=>i.issue_date===issue)?.recipients||0;await store.setJSON(issue,{...persisted,crmQueuedAt:new Date().toISOString(),recipientCount:count});delivery=`Approved and queued for ${count} eligible recipients. Delivery runs automatically. View progress or pause in ERG CRM Campaigns.`;}catch{console.error('CRM newsletter handoff pending for '+issue);}
+    }
+    return page(200, "Newsletter Approved", `<p style="font-size:18px;line-height:1.6;"><strong>Issue date:</strong> ${escapeHtml(issueLabel(issue))}<br><strong>Status:</strong> APPROVED<br><strong>Approved:</strong> ${escapeHtml(new Date(approvedAt).toLocaleString("en-US", { timeZone: "America/New_York", timeZoneName: "short" }))}</p><p style="font-size:17px;line-height:1.6;">${escapeHtml(delivery)}</p>`);
   } catch (error) {
     console.error("Newsletter approval storage failure", { name: error.name });
     return errorPage(500, "Approval status could not be verified. Check the current issue status before trying again.");

@@ -63,9 +63,9 @@ Gwinnett & Beyond now uses one enforced short subject line for every issue:
 
 The generator applies that rule automatically and overwrites any different `subjectLine` value in `newsletter-data.json`.
 
-## Weekly newsletter automation (Danny-only)
+## Weekly newsletter automation with CRM approval
 
-**Generate -> Verify -> Email Danny.** Nothing is ever sent to Stacy, subscribers, or contacts. The only address the code can email is `danny@ergga.com` (enforced in `scripts/lib/common.js` and `scripts/send-newsletter-to-danny.js`).
+**Generate → Verify → Email Danny → Danny approves → ERG CRM delivers.** The builder sends review emails only to `danny@ergga.com`. The separately authenticated CRM sender emails all active broker-owned CRM contacts who have current, matching email permission, excluding restrictions and unsubscribes. It sends only the exact approved issue.
 
 ### Schedule
 
@@ -73,9 +73,11 @@ The generator applies that rule automatically and overwrites any different `subj
 | --- | --- | --- |
 | Sunday 6:00 PM | GitHub Actions | Runs pre-stage, creates the required cartoon with the OpenAI Images API, uploads it to Cloudinary, persists the dated draft, and alerts only Danny if required content is still missing. |
 | Monday 8:00 AM | GitHub Actions | Loads Sunday's persisted draft, refreshes market data, re-verifies every source and cartoon URL, generates and verifies the HTML, archives it, and emails the attachment only to Danny. On failure Danny gets a short needs-attention notice with no attachment. |
-| Wednesday 12:00 PM | Manual in Keller Williams Command | Danny imports the verified HTML and schedules or sends the subscriber newsletter. |
+| After Danny approves | ERG CRM via scheduled delivery worker | Queues the exact issue once, rechecks permissions before each recipient, and records acceptance. No Command upload is needed. |
 
 ### One-time setup
+
+The live CRM bridge is configured. `NEWSLETTER_BRIDGE_SECRET` is held only in GitHub/Netlify/CRM secret settings; `NEWSLETTER_PREPARE_URL` is the GitHub variable. Never put secret values or approval tokens in source or committed reports. See [CRM delivery](docs/crm-newsletter-delivery.md).
 
 1. GitHub Actions secret `GWINNETT_SMTP_PASSWORD` = Gmail app password for `dannyemmett@gmail.com`.
 2. GitHub Actions secret `OPENAI_API_KEY` = API project key with image-generation access and billing.
@@ -161,7 +163,7 @@ The five Around Gwinnett footer designs rotate automatically:
 
 Set `footerImageIndex` to `0` through `4`; the generator wraps the rotation automatically. Local image paths support the browser preview. Before sending email, replace them with public hosted image URLs.
 
-## Copy into Keller Williams Command
+## Legacy Command export (manual fallback only)
 
 1. Generate the newsletter.
 2. Open `dist/newsletter.html` in a plain-text editor and select all.
