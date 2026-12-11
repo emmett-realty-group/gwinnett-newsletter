@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: newsletter-sunday
+  group: newsletter-pipeline
   cancel-in-progress: false
 
 jobs:
@@ -39,14 +39,18 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_IMAGE_MODEL: gpt-image-2.5-flare
           NEWSLETTER_CARTOON_PROVIDER: openai
+          ISSUE_DATE: ${{ inputs.issue_date }}
+          FORCE_RESEND: ${{ inputs.force_resend }}
+          GITHUB_TOKEN: ${{ github.token }}
           GWINNETT_SMTP_PASSWORD: ${{ secrets.GWINNETT_SMTP_PASSWORD }}
-        run: node scripts/cloud-sunday-newsletter.js "${{ inputs.issue_date }}"
+        run: node scripts/cloud-sunday-newsletter.js "$ISSUE_DATE"
       - name: Persist Sunday draft
         if: always() && (github.event_name == 'workflow_dispatch' || steps.gate.outputs.run == 'true')
         run: |
           git config user.name "Gwinnett Newsletter Automation"
           git config user.email "actions@users.noreply.github.com"
           git add assets/cartoons/*.png
+          git add -f data/newsletter-reports/*.json 2>/dev/null || true
           git add drafts/*.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Prepare weekly newsletter draft"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
