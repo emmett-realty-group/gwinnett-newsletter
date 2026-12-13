@@ -37,3 +37,14 @@ test("missing, malformed, future, and stale triggers fail instead of silently sk
   }
   assert.throws(() => shouldRunSchedule("Monday", 8, "0 12 * * 1", new Date("2026-10-13T13:00:00Z")), /one day late/);
 });
+
+
+test("Sunday 11:30 PM Eastern chooses exactly one UTC Monday offset", () => {
+  assert.equal(shouldRunSchedule("Sunday",23,"30 4 * * 1",new Date("2026-12-14T04:35:00Z"),30),true);
+  assert.equal(shouldRunSchedule("Sunday",23,"30 3 * * 1",new Date("2026-12-14T04:35:00Z"),30),false);
+  assert.equal(shouldRunSchedule("Sunday",23,"30 3 * * 1",new Date("2027-03-15T03:35:00Z"),30),true);
+  assert.equal(shouldRunSchedule("Sunday",23,"30 4 * * 1",new Date("2027-03-15T04:35:00Z"),30),false);
+  assert.equal(shouldRunSchedule("Sunday",23,"30 4 * * 1",new Date("2026-12-14T12:00:00Z"),30),true);
+  assert.equal(shouldRunSchedule("Sunday",23,"0 4 * * 1",new Date("2026-12-14T04:35:00Z"),30),false);
+  assert.throws(()=>shouldRunSchedule("Sunday",23,"60 4 * * 1",new Date("2026-12-14T04:35:00Z"),30));
+});

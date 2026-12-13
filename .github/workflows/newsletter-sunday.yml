@@ -3,8 +3,8 @@ name: Newsletter Sunday preparation
 on:
   schedule:
     # Run at both UTC offsets; the Eastern-time gate allows only the correct DST occurrence.
-    - cron: "0 22 * * 0"
-    - cron: "0 23 * * 0"
+    - cron: "30 3 * * 1"
+    - cron: "30 4 * * 1"
   workflow_dispatch:
     inputs:
       issue_date:
@@ -32,7 +32,7 @@ jobs:
           node-version: 24
       - id: gate
         if: github.event_name == 'schedule'
-        run: node scripts/cloud-schedule-gate.js Sunday 18
+        run: node scripts/cloud-schedule-gate.js Sunday 23 30
       - name: Prepare, generate, host, and verify
         if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.run == 'true'
         env:

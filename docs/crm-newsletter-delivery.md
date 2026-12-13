@@ -25,3 +25,7 @@ The public signing portal only forwards the exact newsletter bridge and unsubscr
 Production components: new ERG CRM (private), ERG Secure Signing relay (public allowlisted routes only), gwinnett-newsletter-approval Netlify site (three functions, preserving all existing static files). GitHub Monday/Sunday workflows remain schedule/manual only; pushes do not send emails.
 
 Validation: offline source tests for verification, schedule gates, durable review claims and approval/handoff; compiled Netlify invalid-request smoke checks; actual compiled CRM integration with mocked Gmail tests permission/status/owner/duplicate filters, concurrent approval, revoked permission, HTML/footer MIME, scanner-safe unsubscribe, provider uncertainty and no retries. Existing messaging and agreement delivery regressions pass. No real approval, newsletter draft, contact email, subscription change or permission grant was created as a test.
+
+
+## Schedule confirmed December 13, 2026
+Prepare Sunday at approximately 11:30 PM America/New_York. Email Danny Monday at 8:00 AM Eastern for approval or requested changes. GitHub may queue scheduled jobs, so these are scheduled trigger times rather than guaranteed inbox arrival times. Both UTC offsets are gated against Eastern weekday, hour and minute. Only explicit approval of the saved content queues delivery to active Around Gwinnett campaign/SmartPlan enrollments; current permission and opt-out checks still apply. Contacts without an active enrollment do not receive it.
