@@ -1,0 +1,75 @@
+{
+  "issueIsoDate": "2026-12-16",
+  "issueDate": "Wednesday, December 16, 2026",
+  "startTime": "2026-12-14T21:28:26.047Z",
+  "problems": [],
+  "warnings": [],
+  "notes": [],
+  "tipCandidates": [],
+  "eventCandidates": [
+    {
+      "title": "The Light Park in Lawrenceville",
+      "accepted": true,
+      "reason": null,
+      "verification": {
+        "url": "https://www.thelightpark.com/location/walk-thru/lawrenceville",
+        "status": 200,
+        "loaded": true,
+        "titleFound": true,
+        "dateFound": true,
+        "humanVerified": false,
+        "ok": true,
+        "reason": null
+      },
+      "reused": true
+    }
+  ],
+  "cartoonActions": [],
+  "startedFrom": "drafts/2026-12-16.json",
+  "verifiedMarketCounties": [
+    {
+      "county": "Gwinnett County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Barrow County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Walton County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Rockdale County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "DeKalb County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Jackson County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Forsyth County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    }
+  ],
+  "omittedMarketCounties": [],
+  "marketSource": "Realtor.com Economic Research county inventory data",
+  "marketReportingPeriod": "November 2026",
+  "draftPath": "drafts/2026-12-16.json",
+  "tipTitle": "Brighten Up the Light Fixtures for the Dark Evenings",
+  "eventTitle": "The Light Park in Lawrenceville",
+  "cartoonImageUrl": "https://res.cloudinary.com/agkgjldk/image/upload/v1797283704/gwinnett-newsletter/cartoons/2026-12-16-clean-light-fixtures.png",
+  "finishTime": "2026-12-14T21:28:27.040Z",
+  "status": "READY_FOR_MONDAY"
+}
