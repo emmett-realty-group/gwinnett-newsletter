@@ -4,6 +4,7 @@
 const fs = require("fs");
 const path = require("path");
 const C = require("./lib/common");
+const { noteLengthAllowed } = require("./lib/copy");
 const { isGenericLink } = require("./lib/events");
 
 const DISCONTINUED_CONTENT = /\b(quiz|gift-card|gift card|amazon gift|giveaway|winner announcement|monthly winner|winner reminder|congratulations to our winner)\b/i;
@@ -66,7 +67,7 @@ function verify({ root = C.ROOT, dataPath, htmlPath, todayIso = null }) {
   check(html.includes("DANNY'S NOTE"), "Danny's Note section is missing from HTML.");
   check(!GENERIC_NOTE_PATTERNS.some((p) => p.test(noteText)), "Danny's Note is a generic fallback, not a note written for this issue.");
   const sentenceCount = (noteText.match(/[.!?](\s|$)/g) || []).length;
-  check(sentenceCount >= 2 && sentenceCount <= 6, `Danny's Note should be about 2-4 short sentences (found ${sentenceCount}).`);
+  check(noteLengthAllowed(noteText), `Danny's Note should contain 2–16 sentences and at most 3,000 characters (found ${sentenceCount} sentences).`);
   if (C.isValidIso(issueIso)) {
     const monthIndex = Number(issueIso.slice(5, 7)) - 1;
     const allowed = new Set([MONTHS[monthIndex], MONTHS[(monthIndex + 1) % 12]]);

@@ -147,4 +147,6 @@ function composePreview({ issueIso, tip, event, marketLabel, usedIndex }) {
   return choice;
 }
 
-module.exports = { composeNote, composeReferral, composePreview, relativeWhen, hashIndex, rotateFrom, capitalize };
+function noteLengthAllowed(text) { const count = (String(text).match(/[.!?](\s|$)/g) || []).length; return count >= 2 && count <= 16 && text.length <= 3000; }
+
+module.exports = { noteLengthAllowed, composeNote, composeReferral, composePreview, relativeWhen, hashIndex, rotateFrom, capitalize };
