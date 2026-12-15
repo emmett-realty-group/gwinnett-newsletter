@@ -2,6 +2,7 @@
   "issueDate": "2026-12-16",
   "mode": "failure",
   "revision": "",
-  "status": "CLAIMED",
-  "claimedAt": "2026-12-15T02:12:35.182Z"
+  "status": "SMTP_ACCEPTED",
+  "claimedAt": "2026-12-15T02:12:35.182Z",
+  "acceptedAt": "2026-12-15T02:12:38.121Z"
 }
