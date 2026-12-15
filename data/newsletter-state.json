@@ -1,5 +1,5 @@
 {
-  "nextMarketRotationIndex": 7,
+  "nextMarketRotationIndex": 0,
   "preparedIssues": {
     "2026-08-26": {
       "issueIsoDate": "2026-08-26",
@@ -111,6 +111,15 @@
       "tipId": "holiday-cord-check",
       "eventId": "2026-snellville-lighted-christmas-parade",
       "preparedAt": "2026-11-02T22:16:37.490Z"
+    },
+    "2026-12-16": {
+      "issueIsoDate": "2026-12-16",
+      "issueDate": "Wednesday, December 16, 2026",
+      "featuredCounty": "Forsyth County",
+      "marketRotationIndex": 7,
+      "tipId": "clean-light-fixtures",
+      "eventId": "2026-light-park-lawrenceville",
+      "preparedAt": "2026-12-15T02:15:36.947Z"
     }
   },
   "deliveryRecords": {
@@ -271,6 +280,17 @@
       "attachmentFilename": "Gwinnett-and-Beyond-Weekly-2026-11-04.html",
       "htmlSha256": "db914d795fe916a37cb2304b112c4c291eb5147a34cab3768238000fede71075",
       "sentAt": "2026-11-02T22:16:39.005Z",
+      "forceResend": false
+    },
+    "2026-12-16": {
+      "issueIsoDate": "2026-12-16",
+      "issueDate": "Wednesday, December 16, 2026",
+      "status": "EMAILED_TO_DANNY",
+      "recipient": "danny@ergga.com",
+      "emailSubject": "Gwinnett & Beyond Weekly - Newsletter for Wednesday, December 16, 2026",
+      "attachmentFilename": "Gwinnett-and-Beyond-Weekly-2026-12-16.html",
+      "htmlSha256": "b8d0425887f3bef1e94b9fe824fa6a97419b08715a3d07039ae6f1f6096d0fff",
+      "sentAt": "2026-12-15T02:15:43.525Z",
       "forceResend": false
     }
   },

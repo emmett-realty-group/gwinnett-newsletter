@@ -1,0 +1,126 @@
+{
+  "issueDate": "Wednesday, December 16, 2026",
+  "subjectLine": "A Short Weekly Update",
+  "previewText": "Brighten Up the Light Fixtures for the Dark Evenings, The Light Park running through January 3, and a quick Gwinnett and Forsyth market check.",
+  "themeIndex": 3,
+  "dannysNote": {
+    "greeting": "Hey friends,",
+    "paragraphs": [
+      "Here we are in the middle of December. This week's homeowner idea is cleaning the light fixtures before the long evenings. It is quick, and it is easy to forget.",
+      "If you are looking for something local, The Light Park is running through January 3. Thanks for letting me land in your inbox each week.",
+      "Inside this week: Brighten Up the Light Fixtures for the Dark Evenings, details for The Light Park running through January 3, and your local market update.",
+      "What sounds better this week — making time for The Light Park, or making progress on cleaning the light fixtures before the long evenings at home? Hit reply and tell me — I read every one."
+    ],
+    "author": "automated",
+    "composedFrom": {
+      "tipId": "clean-light-fixtures",
+      "eventId": "2026-light-park-lawrenceville"
+    }
+  },
+  "market": {
+    "title": "Gwinnett and Forsyth County: November 2026 at a glance",
+    "featuredCounty": "Gwinnett County, Forsyth County",
+    "reportingPeriod": "November 2026",
+    "source": "Realtor.com Economic Research county inventory data",
+    "paragraphs": [
+      "Sellers in Gwinnett County added 880 new listings in November 2026, 12.3% fewer new listings than a year earlier, while 798 homes were pending.",
+      "The median listing price in Forsyth County was $649,450 in November 2026, 3.1% lower than a year earlier, or about $222 per square foot.",
+      "The simple version for Gwinnett and Forsyth County: buyers have more homes to compare than they did a year ago, so pricing and condition matter more than ever."
+    ],
+    "verificationNote": "Source: Realtor.com Economic Research county inventory data, November 2026 (latest monthly release). Figures are countywide listing data, not closed sales."
+  },
+  "rotatingFeatures": [
+    {
+      "include": true,
+      "key": "homeowner-tip",
+      "type": "Homeowner / Seasonal Home Tip",
+      "label": "HOMEOWNER / SEASONAL HOME TIP",
+      "tipId": "clean-light-fixtures",
+      "title": "Brighten Up the Light Fixtures for the Dark Evenings",
+      "topic": "cleaning the light fixtures before the long evenings",
+      "shortTopic": "light fixture",
+      "cityState": "",
+      "availability": "",
+      "paragraphs": [
+        "With the sun setting early, the house leans on its lights. Cleaning light fixtures is on UGA Extension's home checklist, and dusty globes can make a room feel dimmer than it needs to."
+      ],
+      "items": [
+        "Turn the fixture off and let bulbs cool first.",
+        "Remove glass covers carefully and wash them in warm, soapy water.",
+        "Dry them fully before putting them back."
+      ],
+      "closing": "It is one of those chores where you can actually see the difference afterward.",
+      "link": "https://fieldreport.caes.uga.edu/publications/C1082/home-maintenance-checklist/",
+      "source": "Source: UGA Cooperative Extension, Home Maintenance Checklist (C1082).",
+      "sourceVerified": true,
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "include": true,
+      "key": "local-event",
+      "type": "Local Community Event",
+      "label": "LOCAL COMMUNITY EVENT",
+      "eventId": "2026-light-park-lawrenceville",
+      "title": "The Light Park in Lawrenceville",
+      "shortName": "The Light Park",
+      "cityState": "Lawrenceville, Georgia",
+      "availability": "November 13, 2026 through January 3, 2027; most nights from 6 PM. Extended hours December 18–27 and New Year’s Eve until 11 PM. Paid tickets; check organizer for prices and weather updates.",
+      "startDate": "2026-11-13",
+      "endDate": "2027-01-03",
+      "paragraphs": [
+        "Explore a walk-through holiday light display at Gwinnett Field, with themed light areas and seasonal entertainment.",
+        "The organizer lists food, games, rides and a holiday market. Check ticket options and nightly hours before visiting."
+      ],
+      "items": [],
+      "closing": "Gwinnett Field, 2500 Buford Drive, Lawrenceville, GA 30043. This is a walk-through experience.",
+      "link": "https://www.thelightpark.com/location/walk-thru/lawrenceville",
+      "source": "Source: The Light Park official Lawrenceville event page, checked December 11, 2026.",
+      "sourceVerified": true,
+      "verification": {
+        "checkedAt": "2026-12-15T02:15:36.854Z",
+        "loaded": true,
+        "titleFound": true,
+        "dateFound": true,
+        "humanVerified": false,
+        "verifiedBy": null,
+        "verifiedAt": null
+      },
+      "imageUrl": "",
+      "imageAlt": ""
+    }
+  ],
+  "cartoon": {
+    "imageUrl": "https://res.cloudinary.com/agkgjldk/image/upload/v1797283704/gwinnett-newsletter/cartoons/2026-12-16-clean-light-fixtures.png",
+    "imageAlt": "Cartoon of a homeowner finding a toy car and an earring inside a ceiling light cover",
+    "caption": "\"How did the toy car get up there?\"",
+    "closing": "Some questions are better left unanswered.",
+    "imagePrompt": "A homeowner on a step stool removes a glass ceiling light cover and discovers a surprising collection inside: dead leaves, a lost earring, and a tiny toy car, while a child below gasps. Style: bright, warm, family-friendly editorial newspaper cartoon for a neighborhood newsletter, clean linework, friendly expressions, soft colors, uncluttered composition, wide 16:9 landscape framing. Absolutely no words, letters, numbers, captions, signs, logos, or brand names anywhere in the image. Nobody looks embarrassed, unsafe, or ridiculed.",
+    "localFile": "assets/cartoons/2026-12-16-clean-light-fixtures.png",
+    "tipId": "clean-light-fixtures"
+  },
+  "referralShare": {
+    "title": "Know a neighbor who would enjoy The Light Park?",
+    "copy": "Some of my favorite conversations start with a forwarded email. If someone you know would enjoy The Light Park, or is quietly thinking about buying or selling, I would be honored to help.",
+    "ps": "If The Light Park sounds like someone's kind of outing, feel free to forward this along."
+  },
+  "footerImageIndex": 3,
+  "footerImages": [
+    "https://res.cloudinary.com/agkgjldk/image/upload/v1782347670/gwinnett-newsletter/footers/around-gwinnett-1.jpg",
+    "https://res.cloudinary.com/agkgjldk/image/upload/v1782347670/gwinnett-newsletter/footers/around-gwinnett-2.jpg",
+    "https://res.cloudinary.com/agkgjldk/image/upload/v1782347671/gwinnett-newsletter/footers/around-gwinnett-3.jpg",
+    "https://res.cloudinary.com/agkgjldk/image/upload/v1782347672/gwinnett-newsletter/footers/around-gwinnett-4.jpg",
+    "https://res.cloudinary.com/agkgjldk/image/upload/v1782347673/gwinnett-newsletter/footers/around-gwinnett-5.jpg"
+  ],
+  "automation": {
+    "pipelineVersion": 2,
+    "issueIsoDate": "2026-12-16",
+    "tipId": "clean-light-fixtures",
+    "eventId": "2026-light-park-lawrenceville",
+    "featuredCounty": "Forsyth County",
+    "marketRotationIndex": 7,
+    "marketCheckedFor": "2026-12-16",
+    "preparedAt": "2026-12-15T02:15:36.854Z",
+    "preparedBy": "monday"
+  }
+}
