@@ -26,6 +26,8 @@ function weekdayName(iso) {
 
 // Plain-English timing relative to the Wednesday issue, computed from the verified ISO dates.
 function relativeWhen(issueIso, startIso, endIso) {
+  if (endIso && startIso <= issueIso && endIso >= issueIso) return `running through ${formatLongDate(endIso, { weekday: false })}`;
+  if (startIso < issueIso) throw new Error("An ended event cannot be described as upcoming.");
   const days = daysBetweenIso(issueIso, startIso);
   const weekday = weekdayName(startIso);
   const multiDay = endIso && endIso !== startIso;
@@ -102,7 +104,9 @@ function composeNote({ issueIso, tip, event, usedIndex }) {
   const p1 = first.find((text) => !usedIndex.has(normalizeText(text)));
   const p2 = second.find((text) => !usedIndex.has(normalizeText(text)));
   if (!p1 || !p2) throw new Error("Could not compose a Danny's Note that does not repeat an earlier issue.");
-  return { greeting: "Hey friends,", paragraphs: [p1, p2], author: "automated", composedFrom: { tipId: tip.id, eventId: event.eventId || null } };
+  const inside = `Inside this week: ${cleanText(tip.title)}, details for ${name} ${when}, and your local market update.`;
+  const reply = `What sounds better this week — making time for ${name}, or making progress on ${topic} at home? Hit reply and tell me — I read every one.`;
+  return { greeting: "Hey friends,", paragraphs: [p1, p2, inside, reply], author: "automated", composedFrom: { tipId: tip.id, eventId: event.eventId || null } };
 }
 
 function composeReferral({ issueIso, tip, event, usedIndex }) {

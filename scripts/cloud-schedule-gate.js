@@ -30,9 +30,10 @@ if (require.main === module) {
   const [expectedDay, expectedHour, expectedMinute = "0"] = process.argv.slice(2);
   if (!process.env.GITHUB_EVENT_PATH) throw new Error("GITHUB_EVENT_PATH is required for the schedule gate.");
   const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
-  const shouldRun = shouldRunSchedule(expectedDay, expectedHour, event.schedule, new Date(), expectedMinute);
+  const requiredMinute = expectedMinute === "scheduled" ? Number(String(event.schedule).split(" ")[0]) : Number(expectedMinute);
+  const shouldRun = shouldRunSchedule(expectedDay, expectedHour, event.schedule, new Date(), requiredMinute);
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `run=${shouldRun}\n`, "utf8");
-  console.log(shouldRun ? `Schedule gate open: ${expectedDay} ${expectedHour}:${String(expectedMinute).padStart(2, "0")} Eastern (delayed starts allowed).` : "Schedule gate closed for this daylight-saving duplicate trigger.");
+  console.log(shouldRun ? `Schedule gate open: ${expectedDay} ${expectedHour}:${String(requiredMinute).padStart(2, "0")} Eastern (delayed starts allowed).` : "Schedule gate closed for this daylight-saving duplicate trigger.");
 }
 
 module.exports = { shouldRunSchedule };

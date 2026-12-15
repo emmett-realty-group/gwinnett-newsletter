@@ -5,6 +5,9 @@ on:
     # Run at both UTC offsets; the Eastern-time gate allows only 8:00 AM Eastern.
     - cron: "0 12 * * 1"
     - cron: "0 13 * * 1"
+    # Idempotent 8:15 Eastern fallback if GitHub misses the primary trigger.
+    - cron: "15 12 * * 1"
+    - cron: "15 13 * * 1"
   workflow_dispatch:
     inputs:
       issue_date:
@@ -37,7 +40,7 @@ jobs:
           node-version: 24
       - id: gate
         if: github.event_name == 'schedule'
-        run: node scripts/cloud-schedule-gate.js Monday 8
+        run: node scripts/cloud-schedule-gate.js Monday 8 scheduled
       - name: Generate, verify, and email Danny only
         if: github.event_name == 'workflow_dispatch' || steps.gate.outputs.run == 'true'
         env:

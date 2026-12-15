@@ -48,3 +48,6 @@ test("Sunday 11:30 PM Eastern chooses exactly one UTC Monday offset", () => {
   assert.equal(shouldRunSchedule("Sunday",23,"0 4 * * 1",new Date("2026-12-14T04:35:00Z"),30),false);
   assert.throws(()=>shouldRunSchedule("Sunday",23,"60 4 * * 1",new Date("2026-12-14T04:35:00Z"),30));
 });
+
+
+test("Monday backup uses correct Eastern offset and excludes the DST duplicate",()=>{assert.equal(shouldRunSchedule("Monday",8,"15 13 * * 1",new Date("2026-12-14T14:00:00Z"),15),true);assert.equal(shouldRunSchedule("Monday",8,"15 12 * * 1",new Date("2026-12-14T14:00:00Z"),15),false);assert.equal(shouldRunSchedule("Monday",8,"15 12 * * 1",new Date("2027-06-14T13:00:00Z"),15),true);});
