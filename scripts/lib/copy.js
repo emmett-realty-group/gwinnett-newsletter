@@ -93,20 +93,15 @@ function composeNote({ issueIso, tip, event, usedIndex }) {
   const topic = cleanText(tip.topic) || cleanText(tip.title).toLowerCase();
   const name = cleanText(event.shortName) || cleanText(event.title);
   const when = relativeWhen(issueIso, event.startDate, event.endDate || event.startDate);
-  const first = [];
-  for (const opener of rotateFrom(seasonalOpeners(issueIso), `${issueIso}-open`)) {
-    for (const sentence of rotateFrom(tipSentences(topic), `${issueIso}-tip`)) first.push(`${opener} ${sentence}`);
-  }
-  const second = [];
-  for (const sentence of rotateFrom(eventSentences(name, when), `${issueIso}-event`)) {
-    for (const closer of rotateFrom(CLOSERS, `${issueIso}-close`)) second.push(`${sentence} ${closer}`);
-  }
-  const p1 = first.find((text) => !usedIndex.has(normalizeText(text)));
-  const p2 = second.find((text) => !usedIndex.has(normalizeText(text)));
-  if (!p1 || !p2) throw new Error("Could not compose a Danny's Note that does not repeat an earlier issue.");
-  const inside = `Inside this week: ${cleanText(tip.title)}, details for ${name} ${when}, and your local market update.`;
+  const oneSentence = text => [...new Intl.Segmenter('en', { granularity: 'sentence' }).segment(text)][0].segment.trim();
+  const first = rotateFrom(seasonalOpeners(issueIso), `${issueIso}-open`).map(oneSentence);
+  const opener = first.find(text => !usedIndex.has(normalizeText(text)));
+  if (!opener) throw new Error("Could not compose a fresh seasonal opening.");
+  const inside = `Inside this week: ${cleanText(tip.title).replace(/[.!?]+$/, '')}, details for ${name} ${when}, and your local market update.`;
   const reply = `What sounds better this week — making time for ${name}, or making progress on ${topic} at home? Hit reply and tell me — I read every one.`;
-  return { greeting: "Hey friends,", paragraphs: [p1, p2, inside, reply], author: "automated", composedFrom: { tipId: tip.id, eventId: event.eventId || null } };
+  const paragraphs = [opener, inside, reply];
+  if (!noteLengthAllowed(paragraphs.join(' '))) throw new Error("Danny's personal message must be 2–4 sentences.");
+  return { greeting: "Hey friends,", paragraphs, author: "automated", composedFrom: { tipId: tip.id, eventId: event.eventId || null } };
 }
 
 function composeReferral({ issueIso, tip, event, usedIndex }) {
@@ -147,6 +142,6 @@ function composePreview({ issueIso, tip, event, marketLabel, usedIndex }) {
   return choice;
 }
 
-function noteLengthAllowed(text) { const count = (String(text).match(/[.!?](\s|$)/g) || []).length; return count >= 2 && count <= 16 && text.length <= 3000; }
+function noteLengthAllowed(text) { const cleaned = String(text).replace(/^\s*Hey friends,\s*/i, '').trim(); const count = [...new Intl.Segmenter('en', {granularity:'sentence'}).segment(cleaned)].filter(x => /[A-Za-z0-9]/.test(x.segment)).length; return count >= 2 && count <= 4 && text.length <= 3000; }
 
 module.exports = { noteLengthAllowed, composeNote, composeReferral, composePreview, relativeWhen, hashIndex, rotateFrom, capitalize };
