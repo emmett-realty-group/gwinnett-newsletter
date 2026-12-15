@@ -1,0 +1,99 @@
+{
+  "issueDate": "Wednesday, December 16, 2026",
+  "issueIsoDate": "2026-12-16",
+  "pipeline": "Generate -> Verify -> Email Danny only",
+  "scheduledRunTime": "Monday 8:00 AM America/New_York",
+  "intendedPublishTarget": "ERG CRM automatic delivery after Danny approves the exact issue",
+  "startTime": "2026-12-15T02:12:33.617Z",
+  "finishTime": "2026-12-15T02:12:35.131Z",
+  "dryRun": false,
+  "forceResend": false,
+  "recipient": "danny@ergga.com",
+  "emailSubject": "Gwinnett & Beyond Weekly - Newsletter for Wednesday, December 16, 2026",
+  "deliveryStatus": "VERIFICATION_FAILED",
+  "shouldSendDannyEmail": false,
+  "failureNoticeNeeded": true,
+  "verifierPassed": false,
+  "problems": [
+    "Danny's Note should be about 2-4 short sentences (found 8)."
+  ],
+  "warnings": [],
+  "notes": [],
+  "tipCandidates": [],
+  "eventCandidates": [
+    {
+      "title": "The Light Park in Lawrenceville",
+      "accepted": true,
+      "reason": null,
+      "verification": {
+        "url": "https://www.thelightpark.com/location/walk-thru/lawrenceville",
+        "status": 200,
+        "loaded": true,
+        "titleFound": true,
+        "dateFound": true,
+        "humanVerified": false,
+        "ok": true,
+        "reason": null
+      },
+      "reused": true
+    }
+  ],
+  "cartoonActions": [],
+  "verificationResults": [
+    {
+      "name": "node generate.js",
+      "ok": true,
+      "output": "Generated issue dated Wednesday, December 16, 2026 with theme 4: Porch Light\nSubject line rule applied: A Short Weekly Update\nRotating features rendered: 2\n/home/runner/work/gwinnett-newsletter/gwinnett-newsletter/dist/newsletter.html\n/home/runner/work/gwinnett-newsletter/gwinnett-newsletter/dist/gwinnett-and-beyond-wednesday-december-16-2026.html"
+    },
+    {
+      "name": "node scripts/verify-root-newsletter.js",
+      "ok": false,
+      "output": "Verification FAILED (1):\n - Danny's Note should be about 2-4 short sentences (found 8)."
+    }
+  ],
+  "startedFrom": "drafts/2026-12-16.json",
+  "verifiedMarketCounties": [
+    {
+      "county": "Gwinnett County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Barrow County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Walton County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Rockdale County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "DeKalb County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Jackson County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Forsyth County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    }
+  ],
+  "omittedMarketCounties": [],
+  "marketSource": "Realtor.com Economic Research county inventory data",
+  "marketReportingPeriod": "November 2026",
+  "featuredCounty": "Forsyth County",
+  "tipTitle": "Brighten Up the Light Fixtures for the Dark Evenings",
+  "eventTitle": "The Light Park in Lawrenceville",
+  "draftPath": "drafts/2026-12-16.json"
+}

@@ -1,13 +1,15 @@
 {
   "issueDate": "Wednesday, December 16, 2026",
   "subjectLine": "A Short Weekly Update",
-  "previewText": "Brighten Up the Light Fixtures for the Dark Evenings, The Light Park on Friday, November 13, and a quick Gwinnett and Forsyth market check.",
+  "previewText": "Brighten Up the Light Fixtures for the Dark Evenings, The Light Park running through January 3, and a quick Gwinnett and Forsyth market check.",
   "themeIndex": 3,
   "dannysNote": {
     "greeting": "Hey friends,",
     "paragraphs": [
       "Here we are in the middle of December. This week's homeowner idea is cleaning the light fixtures before the long evenings. It is quick, and it is easy to forget.",
-      "If you are looking for something local, The Light Park is on Friday, November 13. Thanks for letting me land in your inbox each week."
+      "If you are looking for something local, The Light Park is running through January 3. Thanks for letting me land in your inbox each week.",
+      "Inside this week: Brighten Up the Light Fixtures for the Dark Evenings, details for The Light Park running through January 3, and your local market update.",
+      "What sounds better this week — making time for The Light Park, or making progress on cleaning the light fixtures before the long evenings at home? Hit reply and tell me — I read every one."
     ],
     "author": "automated",
     "composedFrom": {
@@ -76,7 +78,7 @@
       "source": "Source: The Light Park official Lawrenceville event page, checked December 11, 2026.",
       "sourceVerified": true,
       "verification": {
-        "checkedAt": "2026-12-14T21:28:27.037Z",
+        "checkedAt": "2026-12-15T02:12:35.054Z",
         "loaded": true,
         "titleFound": true,
         "dateFound": true,
@@ -118,7 +120,7 @@
     "featuredCounty": "Forsyth County",
     "marketRotationIndex": 7,
     "marketCheckedFor": "2026-12-16",
-    "preparedAt": "2026-12-14T21:28:27.038Z",
-    "preparedBy": "prestage"
+    "preparedAt": "2026-12-15T02:12:35.054Z",
+    "preparedBy": "monday"
   }
 }
