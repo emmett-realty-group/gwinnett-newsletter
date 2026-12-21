@@ -1,0 +1,77 @@
+{
+  "issueIsoDate": "2026-12-23",
+  "issueDate": "Wednesday, December 23, 2026",
+  "startTime": "2026-12-21T12:14:53.876Z",
+  "problems": [],
+  "warnings": [
+    "Only 1 upcoming event(s) remain in content/event-queue.json after this issue."
+  ],
+  "notes": [],
+  "tipCandidates": [],
+  "eventCandidates": [
+    {
+      "title": "Atlanta Christkindl Market",
+      "accepted": true,
+      "reason": null,
+      "verification": {
+        "url": "https://www.downtownlawrencevillega.com/217/2026-Atlanta-Christkindl-Market",
+        "status": 200,
+        "loaded": true,
+        "titleFound": true,
+        "dateFound": true,
+        "humanVerified": true,
+        "ok": true,
+        "reason": null
+      },
+      "reused": true
+    }
+  ],
+  "cartoonActions": [],
+  "startedFrom": "drafts/2026-12-23.json",
+  "verifiedMarketCounties": [
+    {
+      "county": "Gwinnett County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Barrow County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Walton County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Rockdale County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "DeKalb County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Jackson County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Forsyth County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    }
+  ],
+  "omittedMarketCounties": [],
+  "marketSource": "Realtor.com Economic Research county inventory data",
+  "marketReportingPeriod": "November 2026",
+  "draftPath": "drafts/2026-12-23.json",
+  "tipTitle": "Give Every Space Heater a Three-Foot Bubble",
+  "eventTitle": "Atlanta Christkindl Market",
+  "cartoonImageUrl": "https://res.cloudinary.com/agkgjldk/image/upload/v1797855292/gwinnett-newsletter/cartoons/2026-12-23-space-heater-clearance.png",
+  "finishTime": "2026-12-21T12:14:54.764Z",
+  "status": "READY_FOR_MONDAY"
+}

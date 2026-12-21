@@ -1,0 +1,124 @@
+{
+  "issueDate": "Wednesday, December 23, 2026",
+  "subjectLine": "A Short Weekly Update",
+  "previewText": "Give Every Space Heater a Three-Foot Bubble, The Atlanta Christkindl Market running through December 24, and a quick Gwinnett market check.",
+  "themeIndex": 4,
+  "dannysNote": {
+    "greeting": "Hey friends,",
+    "paragraphs": [
+      "December is wrapping up, and January is right around the corner.",
+      "Inside this week: Give Every Space Heater a Three-Foot Bubble, details for the Atlanta Christkindl Market running through December 24, and your local market update.",
+      "What sounds better this week — making time for the Atlanta Christkindl Market, or making progress on space heater safety at home? Hit reply and tell me — I read every one."
+    ],
+    "author": "automated",
+    "composedFrom": {
+      "tipId": "space-heater-clearance",
+      "eventId": "2026-atlanta-christkindl-market-lawrenceville"
+    }
+  },
+  "market": {
+    "title": "Gwinnett County: November 2026 at a glance",
+    "featuredCounty": "Gwinnett County",
+    "reportingPeriod": "November 2026",
+    "source": "Realtor.com Economic Research county inventory data",
+    "paragraphs": [
+      "The median listing price in Gwinnett County was $440,800 in November 2026, 2.0% lower than a year earlier, or about $182 per square foot.",
+      "With more homes on the market across Gwinnett, the listings that are priced right and show well are still the ones getting attention."
+    ],
+    "verificationNote": "Source: Realtor.com Economic Research county inventory data, November 2026 (latest monthly release). Figures are countywide listing data, not closed sales."
+  },
+  "rotatingFeatures": [
+    {
+      "include": true,
+      "key": "homeowner-tip",
+      "type": "Homeowner / Seasonal Home Tip",
+      "label": "HOMEOWNER / SEASONAL HOME TIP",
+      "tipId": "space-heater-clearance",
+      "title": "Give Every Space Heater a Three-Foot Bubble",
+      "topic": "space heater safety",
+      "shortTopic": "space heater",
+      "cityState": "",
+      "availability": "",
+      "paragraphs": [
+        "Space heaters are handy on cold mornings, but they need room. The U.S. Fire Administration advises keeping anything that can burn at least 3 feet from heat sources and turning space heaters off when you leave the room or go to bed."
+      ],
+      "items": [
+        "Pull blankets, curtains, and paper at least 3 feet away.",
+        "Turn the heater off when you leave the room.",
+        "Turn it off before bed rather than running it overnight."
+      ],
+      "closing": "Warm and careful can happen at the same time.",
+      "link": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/heating/",
+      "source": "Source: U.S. Fire Administration, Heating Fire Safety.",
+      "sourceVerified": true,
+      "imageUrl": "",
+      "imageAlt": ""
+    },
+    {
+      "include": true,
+      "key": "local-event",
+      "type": "Local Community Event",
+      "label": "LOCAL COMMUNITY EVENT",
+      "eventId": "2026-atlanta-christkindl-market-lawrenceville",
+      "title": "Atlanta Christkindl Market",
+      "shortName": "the Atlanta Christkindl Market",
+      "cityState": "Lawrenceville, Georgia",
+      "availability": "November 20 through December 24, 2026; Wednesdays and Thursdays 3-9 PM, Fridays through Sundays 11 AM-9 PM; Christmas week (December 21-23) 11 AM-9 PM and Christmas Eve 11 AM-4 PM; free admission",
+      "startDate": "2026-11-20",
+      "endDate": "2026-12-24",
+      "paragraphs": [
+        "The Atlanta Christkindl Market brings a German Christmas market to the Lawrenceville Lawn, with about 100 booths of gifts, ornaments, and German food — schnitzel, brats, pretzels, and raclette.",
+        "A 112-foot Ferris wheel anchors the market, and Santa is on hand for photos. Admission is free; food, rides, and shopping are pay as you go."
+      ],
+      "items": [],
+      "closing": "Lawrenceville Lawn, 210 Luckie Street, Lawrenceville. The market runs through Christmas Eve.",
+      "link": "https://www.downtownlawrencevillega.com/217/2026-Atlanta-Christkindl-Market",
+      "source": "Source: Downtown Lawrenceville, 2026 Atlanta Christkindl Market page; organizer christkindlmarket.org.",
+      "sourceVerified": true,
+      "verification": {
+        "checkedAt": "2026-12-21T12:14:54.761Z",
+        "loaded": true,
+        "titleFound": true,
+        "dateFound": true,
+        "humanVerified": true,
+        "verifiedBy": "Muse research session; Downtown Lawrenceville official event page",
+        "verifiedAt": "2026-12-08"
+      },
+      "imageUrl": "",
+      "imageAlt": ""
+    }
+  ],
+  "cartoon": {
+    "imageUrl": "https://res.cloudinary.com/agkgjldk/image/upload/v1797855292/gwinnett-newsletter/cartoons/2026-12-23-space-heater-clearance.png",
+    "imageAlt": "Cartoon of a dog and cat waiting just outside a clear circle around a space heater",
+    "caption": "\"We've established a three-foot rule. The pets are appealing.\"",
+    "closing": "The court of warm opinions is now in session.",
+    "imagePrompt": "A cozy den in winter where a small space heater sits in the middle of a neat, empty circle on the rug, while a golden retriever and a cat politely wait just outside the circle, looking longingly at the warmth. Style: bright, warm, family-friendly editorial newspaper cartoon for a neighborhood newsletter, clean linework, friendly expressions, soft colors, uncluttered composition, wide 16:9 landscape framing. Absolutely no words, letters, numbers, captions, signs, logos, or brand names anywhere in the image. Nobody looks embarrassed, unsafe, or ridiculed.",
+    "localFile": "assets/cartoons/2026-12-23-space-heater-clearance.png",
+    "tipId": "space-heater-clearance"
+  },
+  "referralShare": {
+    "title": "Who in your circle could use this week's space heater idea?",
+    "copy": "Some of my favorite conversations start with a forwarded email. If someone you know would enjoy the Atlanta Christkindl Market, or is quietly thinking about buying or selling, I would be honored to help.",
+    "ps": "Forwarding this is an easy way to share the Atlanta Christkindl Market with a friend who would enjoy it."
+  },
+  "footerImageIndex": 4,
+  "footerImages": [
+    "https://res.cloudinary.com/agkgjldk/image/upload/v1782347670/gwinnett-newsletter/footers/around-gwinnett-1.jpg",
+    "https://res.cloudinary.com/agkgjldk/image/upload/v1782347670/gwinnett-newsletter/footers/around-gwinnett-2.jpg",
+    "https://res.cloudinary.com/agkgjldk/image/upload/v1782347671/gwinnett-newsletter/footers/around-gwinnett-3.jpg",
+    "https://res.cloudinary.com/agkgjldk/image/upload/v1782347672/gwinnett-newsletter/footers/around-gwinnett-4.jpg",
+    "https://res.cloudinary.com/agkgjldk/image/upload/v1782347673/gwinnett-newsletter/footers/around-gwinnett-5.jpg"
+  ],
+  "automation": {
+    "pipelineVersion": 2,
+    "issueIsoDate": "2026-12-23",
+    "tipId": "space-heater-clearance",
+    "eventId": "2026-atlanta-christkindl-market-lawrenceville",
+    "featuredCounty": "Gwinnett County",
+    "marketRotationIndex": 0,
+    "marketCheckedFor": "2026-12-23",
+    "preparedAt": "2026-12-21T12:14:54.761Z",
+    "preparedBy": "prestage"
+  }
+}
