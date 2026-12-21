@@ -1,0 +1,101 @@
+{
+  "issueDate": "Wednesday, December 23, 2026",
+  "issueIsoDate": "2026-12-23",
+  "pipeline": "Generate -> Verify -> Email Danny only",
+  "scheduledRunTime": "Monday 8:00 AM America/New_York",
+  "intendedPublishTarget": "ERG CRM automatic delivery after Danny approves the exact issue",
+  "startTime": "2026-12-21T21:37:18.459Z",
+  "finishTime": "2026-12-21T21:37:20.665Z",
+  "dryRun": false,
+  "forceResend": false,
+  "recipient": "danny@ergga.com",
+  "emailSubject": "Gwinnett & Beyond Weekly - Newsletter for Wednesday, December 23, 2026",
+  "deliveryStatus": "VERIFICATION_FAILED",
+  "shouldSendDannyEmail": false,
+  "failureNoticeNeeded": true,
+  "verifierPassed": false,
+  "problems": [
+    "Automated Danny's Note does not mention this issue's homeowner tip."
+  ],
+  "warnings": [
+    "Only 1 upcoming event(s) left in content/event-queue.json after this issue. Add more soon."
+  ],
+  "notes": [],
+  "tipCandidates": [],
+  "eventCandidates": [
+    {
+      "title": "Atlanta Christkindl Market",
+      "accepted": true,
+      "reason": null,
+      "verification": {
+        "url": "https://www.downtownlawrencevillega.com/217/2026-Atlanta-Christkindl-Market",
+        "status": 200,
+        "loaded": true,
+        "titleFound": true,
+        "dateFound": true,
+        "humanVerified": true,
+        "ok": true,
+        "reason": null
+      },
+      "reused": true
+    }
+  ],
+  "cartoonActions": [],
+  "verificationResults": [
+    {
+      "name": "node generate.js",
+      "ok": true,
+      "output": "Generated issue dated Wednesday, December 23, 2026 with theme 5: Soft Clay\nSubject line rule applied: A Short Weekly Update\nRotating features rendered: 2\n/home/runner/work/gwinnett-newsletter/gwinnett-newsletter/dist/newsletter.html\n/home/runner/work/gwinnett-newsletter/gwinnett-newsletter/dist/gwinnett-and-beyond-wednesday-december-23-2026.html"
+    },
+    {
+      "name": "node scripts/verify-root-newsletter.js",
+      "ok": false,
+      "output": "Verification FAILED (1):\n - Automated Danny's Note does not mention this issue's homeowner tip."
+    }
+  ],
+  "startedFrom": "drafts/2026-12-23.json",
+  "verifiedMarketCounties": [
+    {
+      "county": "Gwinnett County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Barrow County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Walton County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Rockdale County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "DeKalb County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Jackson County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Forsyth County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    }
+  ],
+  "omittedMarketCounties": [],
+  "marketSource": "Realtor.com Economic Research county inventory data",
+  "marketReportingPeriod": "November 2026",
+  "featuredCounty": "Gwinnett County",
+  "tipTitle": "Give Every Space Heater a Three-Foot Bubble",
+  "eventTitle": "Atlanta Christkindl Market",
+  "draftPath": "drafts/2026-12-23.json"
+}
