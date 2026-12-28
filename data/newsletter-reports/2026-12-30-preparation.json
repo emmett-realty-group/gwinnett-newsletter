@@ -1,0 +1,119 @@
+{
+  "issueDate": "Wednesday, December 30, 2026",
+  "issueIsoDate": "2026-12-30",
+  "pipeline": "Generate -> Verify -> Email Danny only",
+  "scheduledRunTime": "Monday 8:00 AM America/New_York",
+  "intendedPublishTarget": "ERG CRM automatic delivery after Danny approves the exact issue",
+  "startTime": "2026-12-28T23:17:54.612Z",
+  "finishTime": "2026-12-28T23:17:56.246Z",
+  "dryRun": false,
+  "forceResend": false,
+  "recipient": "danny@ergga.com",
+  "emailSubject": "Gwinnett & Beyond Weekly - Newsletter for Wednesday, December 30, 2026",
+  "deliveryStatus": "CONTENT_INCOMPLETE",
+  "shouldSendDannyEmail": false,
+  "failureNoticeNeeded": true,
+  "verifierPassed": false,
+  "problems": [
+    "No verified upcoming local event is available. Add one to content/event-queue.json (it must occur after the issue date and have a direct event page)."
+  ],
+  "warnings": [
+    "Only 0 upcoming event(s) left in content/event-queue.json after this issue. Add more soon."
+  ],
+  "notes": [],
+  "tipCandidates": [],
+  "eventCandidates": [
+    {
+      "title": "Norcross Art Splash",
+      "accepted": false,
+      "reason": "event ends 2026-10-04, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "Loganville Autumnfest",
+      "accepted": false,
+      "reason": "event ends 2026-10-17, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "BOO Fest in Downtown Lawrenceville",
+      "accepted": false,
+      "reason": "event ends 2026-10-23, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "17th Annual Snellville Fall Festival",
+      "accepted": false,
+      "reason": "event ends 2026-10-24, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "Christmas Canteen 2026",
+      "accepted": false,
+      "reason": "event ends 2026-12-23, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "Snellville's 45th Annual Christmas Lighted Parade",
+      "accepted": false,
+      "reason": "event ends 2026-11-28, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "Lawrenceville Lights",
+      "accepted": false,
+      "reason": "event ends 2026-12-19, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "Atlanta Christkindl Market",
+      "accepted": false,
+      "reason": "event ends 2026-12-24, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "The Light Park in Lawrenceville",
+      "accepted": false,
+      "reason": "already featured in an earlier issue"
+    }
+  ],
+  "cartoonActions": [],
+  "verificationResults": [],
+  "startedFrom": "drafts/2026-12-30.json",
+  "verifiedMarketCounties": [
+    {
+      "county": "Gwinnett County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Barrow County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Walton County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Rockdale County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "DeKalb County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Jackson County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Forsyth County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    }
+  ],
+  "omittedMarketCounties": [],
+  "marketSource": "Realtor.com Economic Research county inventory data",
+  "marketReportingPeriod": "November 2026",
+  "featuredCounty": "Gwinnett County",
+  "tipTitle": "Give Every Space Heater a Three-Foot Bubble",
+  "eventTitle": null,
+  "draftPath": "drafts/2026-12-30.json"
+}
