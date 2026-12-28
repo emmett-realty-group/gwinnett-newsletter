@@ -1,0 +1,108 @@
+{
+  "issueIsoDate": "2026-12-30",
+  "issueDate": "Wednesday, December 30, 2026",
+  "startTime": "2026-12-28T13:37:06.175Z",
+  "problems": [
+    "No verified upcoming local event is available. Add one to content/event-queue.json (it must occur after the issue date and have a direct event page)."
+  ],
+  "warnings": [
+    "Only 0 upcoming event(s) remain in content/event-queue.json after this issue."
+  ],
+  "notes": [],
+  "tipCandidates": [],
+  "eventCandidates": [
+    {
+      "title": "Norcross Art Splash",
+      "accepted": false,
+      "reason": "event ends 2026-10-04, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "Loganville Autumnfest",
+      "accepted": false,
+      "reason": "event ends 2026-10-17, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "BOO Fest in Downtown Lawrenceville",
+      "accepted": false,
+      "reason": "event ends 2026-10-23, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "17th Annual Snellville Fall Festival",
+      "accepted": false,
+      "reason": "event ends 2026-10-24, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "Christmas Canteen 2026",
+      "accepted": false,
+      "reason": "event ends 2026-12-23, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "Snellville's 45th Annual Christmas Lighted Parade",
+      "accepted": false,
+      "reason": "event ends 2026-11-28, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "Lawrenceville Lights",
+      "accepted": false,
+      "reason": "event ends 2026-12-19, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "Atlanta Christkindl Market",
+      "accepted": false,
+      "reason": "event ends 2026-12-24, not after the 2026-12-30 issue"
+    },
+    {
+      "title": "The Light Park in Lawrenceville",
+      "accepted": false,
+      "reason": "already featured in an earlier issue"
+    }
+  ],
+  "cartoonActions": [],
+  "startedFrom": "drafts/2026-12-30.json",
+  "verifiedMarketCounties": [
+    {
+      "county": "Gwinnett County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Barrow County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Walton County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Rockdale County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "DeKalb County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Jackson County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    },
+    {
+      "county": "Forsyth County",
+      "reportingPeriod": "November 2026",
+      "source": "Realtor.com Economic Research county inventory data"
+    }
+  ],
+  "omittedMarketCounties": [],
+  "marketSource": "Realtor.com Economic Research county inventory data",
+  "marketReportingPeriod": "November 2026",
+  "draftPath": "drafts/2026-12-30.json",
+  "tipTitle": "Give Every Space Heater a Three-Foot Bubble",
+  "eventTitle": null,
+  "cartoonImageUrl": "https://res.cloudinary.com/agkgjldk/image/upload/v1798465025/gwinnett-newsletter/cartoons/2026-12-30-space-heater-clearance.png",
+  "finishTime": "2026-12-28T13:37:06.587Z",
+  "status": "NEEDS_ATTENTION"
+}
