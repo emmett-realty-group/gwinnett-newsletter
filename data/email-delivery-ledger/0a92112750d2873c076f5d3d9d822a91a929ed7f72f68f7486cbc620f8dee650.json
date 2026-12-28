@@ -2,6 +2,7 @@
   "issueDate": "2026-12-30",
   "mode": "prestage",
   "revision": "",
-  "status": "CLAIMED",
-  "claimedAt": "2026-12-28T13:37:06.639Z"
+  "status": "SMTP_ACCEPTED",
+  "claimedAt": "2026-12-28T13:37:06.639Z",
+  "acceptedAt": "2026-12-28T13:37:09.622Z"
 }
