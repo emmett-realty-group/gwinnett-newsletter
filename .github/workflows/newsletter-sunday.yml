@@ -1,10 +1,8 @@
 name: Newsletter Sunday preparation
 
 on:
-  schedule:
-    # Run at both UTC offsets; the Eastern-time gate allows only the correct DST occurrence.
-    - cron: "30 3 * * 1"
-    - cron: "30 4 * * 1"
+  # Scheduled generation retired 2026-12-30; Leverage Works owns weekly preparation.
+  # Manual recovery remains available; delivery workers are unchanged.
   workflow_dispatch:
     inputs:
       issue_date:
