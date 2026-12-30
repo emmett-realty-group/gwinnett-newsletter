@@ -1,13 +1,8 @@
 name: Newsletter Monday email to Danny
 
 on:
-  schedule:
-    # Run at both UTC offsets; the Eastern-time gate allows only 8:00 AM Eastern.
-    - cron: "0 12 * * 1"
-    - cron: "0 13 * * 1"
-    # Idempotent 8:15 Eastern fallback if GitHub misses the primary trigger.
-    - cron: "15 12 * * 1"
-    - cron: "15 13 * * 1"
+  # Scheduled generation retired 2026-12-30; Leverage Works owns weekly preparation.
+  # Manual recovery remains available; delivery workers are unchanged.
   workflow_dispatch:
     inputs:
       issue_date:
